@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { pageHref } from '../config/site';
 
 /**
  * Privacy preferences. The marketing site itself only uses essential storage
@@ -80,7 +81,7 @@ export function ConsentManager() {
         <div className="consent glass" role="region" aria-label="Privacy preferences">
           <p>
             We use essential storage to run this site. Optional analytics and marketing stay off unless you allow them.{' '}
-            <a href="/cookies/">Cookie policy</a>
+            <a href={pageHref('cookies')}>Cookie policy</a>
           </p>
           <div className="consent__actions">
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => setDialog(true)}>

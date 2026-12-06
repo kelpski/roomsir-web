@@ -1,12 +1,12 @@
 import { NAV_LINKS } from '../content/content';
-import { SITE } from '../config/site';
+import { pageHref, SITE } from '../config/site';
 import { openPrivacyPreferences } from './Consent';
 import { Logo } from './Logo';
 import { goToSection } from './Nav';
 
 export function Footer({ onHome = true }: { onHome?: boolean }) {
   const year = new Date().getFullYear();
-  const href = (h: string) => (onHome ? h : `/${h}`);
+  const href = (h: string) => (onHome ? h : pageHref('', h));
   return (
     <footer className="footer">
       <div className="footer__inner">
@@ -76,13 +76,13 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
         <p>© {year} Roomsir. All rights reserved.</p>
         <ul>
           <li>
-            <a href="/privacy/">Privacy policy</a>
+            <a href={pageHref('privacy')}>Privacy policy</a>
           </li>
           <li>
-            <a href="/terms/">Terms of use</a>
+            <a href={pageHref('terms')}>Terms of use</a>
           </li>
           <li>
-            <a href="/cookies/">Cookie policy</a>
+            <a href={pageHref('cookies')}>Cookie policy</a>
           </li>
           <li>
             <button type="button" className="linklike" onClick={openPrivacyPreferences}>

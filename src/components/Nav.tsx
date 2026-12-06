@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CHAPTERS, NAV_LINKS } from '../content/content';
-import { SITE } from '../config/site';
+import { pageHref, SITE } from '../config/site';
 import { useActiveChapter } from '../lib/useActiveChapter';
 import { scrollToId } from '../lib/motion';
 import { Icon } from './Icon';
@@ -58,7 +58,7 @@ export function Nav({ onHome = true }: { onHome?: boolean }) {
     };
   }, [open]);
 
-  const href = (h: string) => (onHome ? h : `/${h}`);
+  const href = (h: string) => (onHome ? h : pageHref('', h));
 
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
@@ -68,7 +68,7 @@ export function Nav({ onHome = true }: { onHome?: boolean }) {
       <div className="nav__inner">
         <a
           className="nav__brand"
-          href={onHome ? '#arrival' : '/'}
+          href={onHome ? '#arrival' : pageHref('')}
           aria-label="Roomsir home"
           onClick={(e) => onHome && goToSection('arrival', e)}
         >

@@ -7,7 +7,7 @@ import '../styles/base.css';
 import { ConsentManager, openPrivacyPreferences } from '../components/Consent';
 import { Footer } from '../components/Footer';
 import { Nav } from '../components/Nav';
-import { SITE } from '../config/site';
+import { pageHref, SITE } from '../config/site';
 
 const UPDATED = '6 December 2026';
 
@@ -26,7 +26,7 @@ function Layout({ title, children }: { title: string; children: ReactNode }) {
           <p className="muted">Last updated: {UPDATED}</p>
           {children}
           <p className="legal__back">
-            <a href="/">← Back to roomsir.com</a>
+            <a href={pageHref('')}>← Back to roomsir.com</a>
           </p>
         </article>
       </main>

@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { SITE } from '../config/site';
+import { pageHref, SITE } from '../config/site';
 import { deliver, EMAIL_RE, type Delivery, type Errors } from '../lib/forms';
 import { describedBy, Field } from './Field';
 import { Icon } from './Icon';
@@ -170,7 +170,7 @@ export function InquiryForm({ variant }: { variant: Variant }) {
         />
         <label htmlFor={id('consent')}>
           I agree that Roomsir may use these details to respond to my {partner ? 'inquiry' : 'message'}, as described in
-          the <a href="/privacy/">privacy policy</a>.
+          the <a href={pageHref('privacy')}>privacy policy</a>.
         </label>
       </div>
       {errors.consent ? (

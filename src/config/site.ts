@@ -45,3 +45,16 @@ export const SITE = {
     contactEndpoint: (import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined) || '',
   },
 } as const;
+
+/**
+ * Link to one of this site's own pages ('' = homepage). Production uses clean
+ * root paths; a relative "portable" build (VITE_PORTABLE=1, used for hosted
+ * previews under a sub-path) links to the HTML files directly.
+ */
+export function pageHref(page: '' | 'privacy' | 'terms' | 'cookies', hash = '') {
+  if (import.meta.env.VITE_PORTABLE) {
+    const nested = /\/(privacy|terms|cookies)\/(index\.html)?$/.test(location.pathname);
+    return `${nested ? '../' : './'}${page ? `${page}/` : ''}index.html${hash}`;
+  }
+  return `/${page ? `${page}/` : ''}${hash}`;
+}
