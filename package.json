@@ -1,0 +1,31 @@
+{
+  "name": "roomsir-web",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Roomsir marketing website (Platform 01 — roomsir.com)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "gsap": "^3.15.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "5.7",
+    "vite": "^5.4.21"
+  }
+}
