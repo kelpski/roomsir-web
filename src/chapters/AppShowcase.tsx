@@ -109,7 +109,7 @@ function Screen({ k }: { k: string }) {
   }
 }
 
-/** Chapter 09 — Experience the app (conceptual interface previews). */
+/** Chapter 09 - Experience the app (conceptual interface previews). */
 export function AppShowcase() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -200,7 +200,7 @@ export function AppShowcase() {
                 <span className="store store--soon">Google Play · coming soon</span>
               )}
             </div>
-            <p className="appshow__mobile-note">On your phone? Roomsir runs in your mobile browser — no download needed.</p>
+            <p className="appshow__mobile-note">On your phone? Roomsir runs in your mobile browser - no download needed.</p>
           </div>
         </div>
 
@@ -235,7 +235,7 @@ export function AppShowcase() {
               </div>
             </div>
           </div>
-          <p className="appshow__label">Conceptual interface preview — not actual app screenshots.</p>
+          <p className="appshow__label">Conceptual interface preview - not actual app screenshots.</p>
         </div>
       </div>
     </section>

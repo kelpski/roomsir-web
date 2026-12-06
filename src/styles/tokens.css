@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Roomsir design tokens — the brand system shared by every page.
+   Roomsir design tokens - the brand system shared by every page.
    Mirror of src/config/brand.ts (used by the 3D scene). Keep in sync.
    Guideline mix: ~55% ivory · 25% deep teal · 10% sand · 5% mint · 5% charcoal.
    ========================================================================== */
@@ -12,7 +12,7 @@
   --charcoal: #151b1c;
 
   /* derived tints (all from the palette) */
-  --ivory-2: #efebe2; /* ivory, one step warmer — alternate light band */
+  --ivory-2: #efebe2; /* ivory, one step warmer - alternate light band */
   --sand-soft: #ebe1d2; /* sand at low intensity for large surfaces */
   --teal-2: #1b4c48; /* raised surface on teal */
   --teal-ink: #0d2e2c; /* deepest teal for text on mint */

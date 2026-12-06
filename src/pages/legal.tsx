@@ -42,7 +42,7 @@ const PAGES: Record<string, { title: string; body: ReactNode }> = {
       <>
         <p>
           This policy explains how Roomsir handles personal data on this marketing website, roomsir.com. The Roomsir
-          marketplace at <a href={SITE.app.home}>app.roomsir.com</a> — including accounts, bookings and payments — has its
+          marketplace at <a href={SITE.app.home}>app.roomsir.com</a> - including accounts, bookings and payments - has its
           own privacy information, available inside the app.
         </p>
         <h2>What we collect on this website</h2>

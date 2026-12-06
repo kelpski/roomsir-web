@@ -26,7 +26,7 @@ export const SITE = {
     signIn: APP_URL,
   },
 
-  /** Official native app store listings — fill in when published. */
+  /** Official native app store listings - fill in when published. */
   stores: {
     appStore: null as string | null,
     googlePlay: null as string | null,
@@ -37,7 +37,7 @@ export const SITE = {
     partnersEmail: 'partners@roomsir.com',
   },
 
-  /** Official social profiles — only configured entries are rendered. */
+  /** Official social profiles - only configured entries are rendered. */
   social: [] as { label: string; href: string }[],
 
   forms: {

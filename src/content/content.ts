@@ -1,6 +1,6 @@
 import type { IconName } from '../components/Icon';
 
-/** Chapters of the journey — drives the nav, the scrubber and the 3D camera. */
+/** Chapters of the journey - drives the nav, the scrubber and the 3D camera. */
 export interface Chapter {
   id: string;
   num: string;
@@ -12,7 +12,7 @@ export type NavKey = 'how' | 'explore' | 'travelers' | 'partners' | 'app' | 'faq
 
 /**
  * The signature "From Suitcase to Suite" journey. `at` is the journey progress
- * (0–1) where the stage is fully composed: its anchor, its scrubber marker and
+ * (0-1) where the stage is fully composed: its anchor, its scrubber marker and
  * the frame shown to reduced-motion visitors.
  */
 export interface Stage {
@@ -95,7 +95,7 @@ export const CATEGORIES: Category[] = [
     slug: 'photography',
     name: 'Photography & cameras',
     icon: 'camera',
-    blurb: 'Capture the trip properly — cameras, lenses, action cams and stabilisers.',
+    blurb: 'Capture the trip properly - cameras, lenses, action cams and stabilisers.',
     examples: ['Mirrorless cameras', 'Action cams', 'Gimbals', 'Tripods'],
     hue: 'amber',
   },
@@ -103,7 +103,7 @@ export const CATEGORIES: Category[] = [
     slug: 'baby-family',
     name: 'Baby & family',
     icon: 'stroller',
-    blurb: 'Strollers, travel cots, high chairs and car seats — waiting when you arrive.',
+    blurb: 'Strollers, travel cots, high chairs and car seats - waiting when you arrive.',
     examples: ['Strollers', 'Travel cots', 'High chairs', 'Car seats'],
     hue: 'cyan',
   },

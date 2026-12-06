@@ -7,7 +7,7 @@ import { FAQ } from '../content/content';
 import { SITE } from '../config/site';
 import { gsap, MQ } from '../lib/motion';
 
-/** Chapter 10 — About. Mission copy only: no invented figures. */
+/** Chapter 10 - About. Mission copy only: no invented figures. */
 export function About() {
   return (
     <section id="about" className="chapter about" aria-labelledby="about-title">
@@ -23,7 +23,7 @@ export function About() {
             Local businesses already own them. Hotels want to offer them. Travelers need them for a few days.
           </p>
           <p>
-            Roomsir is the marketplace that connects the three — so guests can rent what they need, vendors can reach
+            Roomsir is the marketplace that connects the three - so guests can rent what they need, vendors can reach
             the people staying around them, and accommodation providers can offer more without stocking more. The
             marketplace, your account and every rental live at{' '}
             <a href={SITE.app.home} rel="noopener">
@@ -51,7 +51,7 @@ export function About() {
   );
 }
 
-/** Chapter 11 — Questions. Native buttons + regions; all answers are in the DOM for SEO. */
+/** Chapter 11 - Questions. Native buttons + regions; all answers are in the DOM for SEO. */
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -93,7 +93,7 @@ export function Faq() {
   );
 }
 
-/** Chapter 12 — every pathway converges on the Roomsir mark. */
+/** Chapter 12 - every pathway converges on the Roomsir mark. */
 export function Destination() {
   const root = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -183,7 +183,7 @@ export function Destination() {
   );
 }
 
-/** Chapter 13 — Contact. */
+/** Chapter 13 - Contact. */
 export function Contact() {
   return (
     <section id="contact" className="chapter contact" aria-labelledby="contact-title">
@@ -194,7 +194,7 @@ export function Contact() {
           <h2 id="contact-title" className="h2">
             Say <span className="serif accent">hello.</span>
           </h2>
-          <p className="lede">Questions about Roomsir, press or anything else — we’d love to hear from you.</p>
+          <p className="lede">Questions about Roomsir, press or anything else - we’d love to hear from you.</p>
           <ul className="contact__ways">
             <li>
               <Icon name="sparkle" size={18} />

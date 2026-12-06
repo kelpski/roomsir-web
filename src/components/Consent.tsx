@@ -27,7 +27,7 @@ function saveConsent(c: Omit<Consent, 'necessary' | 'updated'>) {
   try {
     localStorage.setItem(KEY, JSON.stringify(value));
   } catch {
-    /* storage unavailable — keep the in-memory choice */
+    /* storage unavailable - keep the in-memory choice */
   }
   window.dispatchEvent(new CustomEvent('roomsir:consent', { detail: value }));
 }

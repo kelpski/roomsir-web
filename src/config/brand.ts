@@ -1,5 +1,5 @@
 /**
- * Roomsir brand palette — the single source for colours used in JavaScript
+ * Roomsir brand palette - the single source for colours used in JavaScript
  * (3D materials, canvas drawings). CSS mirrors these as custom properties in
  * src/styles/tokens.css; keep both in sync.
  *

@@ -14,7 +14,7 @@ interface NetNode {
   text: string;
 }
 
-// Abstract, illustrative positions — not real partners or locations.
+// Abstract, illustrative positions - not real partners or locations.
 const NODES: NetNode[] = [
   { id: 't1', group: 'travelers', icon: 'traveler', x: 16, y: 24, title: 'Traveler', text: 'Books what they need for the dates of their stay.' },
   { id: 't2', group: 'travelers', icon: 'traveler', x: 80, y: 80, title: 'Hotel guest', text: 'Rents a console for a rainy evening, delivered to the room.' },
@@ -42,7 +42,7 @@ const PARTICIPANTS: { group: Exclude<Group, 'products'>; icon: IconName; title: 
 
 const byId = (id: string) => NODES.find((n) => n.id === id)!;
 
-/** Chapter 03 — the Roomsir network. */
+/** Chapter 03 - the Roomsir network. */
 export function Network() {
   const root = useRef<HTMLElement>(null);
   const [focus, setFocus] = useState<Group | null>(null);
@@ -207,7 +207,7 @@ export function Network() {
               <span className="muted">Hover or tap a point in the network to explore it.</span>
             )}
           </div>
-          <p className="network__note">Illustrative visualization — not actual partner locations.</p>
+          <p className="network__note">Illustrative visualization - not actual partner locations.</p>
         </div>
       </div>
     </section>

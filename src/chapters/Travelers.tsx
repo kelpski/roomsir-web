@@ -10,7 +10,7 @@ const BENEFITS: { icon: IconName; title: string; text: string }[] = [
   { icon: 'search', title: 'Only when you need it', text: 'Access products for the days you actually use them.' },
   { icon: 'calendar', title: 'Flexible rental periods', text: 'Rent for a single day or for your whole stay.' },
   { icon: 'hotel', title: 'Delivered to your stay', text: 'Straight to supported accommodations.' },
-  { icon: 'sparkle', title: 'Discover something new', text: 'Try the camera, the console, the bike — on holiday.' },
+  { icon: 'sparkle', title: 'Discover something new', text: 'Try the camera, the console, the bike - on holiday.' },
 ];
 
 const POSTCARDS = [
@@ -19,7 +19,7 @@ const POSTCARDS = [
   { cls: 'dawn', title: 'A morning ride abroad', icon: 'dumbbell' as IconName },
 ];
 
-/** Chapter 07 — For travelers. */
+/** Chapter 07 - For travelers. */
 export function Travelers() {
   const root = useRef<HTMLElement>(null);
 
@@ -65,7 +65,7 @@ export function Travelers() {
             More experiences. <span className="serif accent">Less baggage.</span>
           </h2>
           <p className="lede">
-            Roomsir gives you access to the things that make a trip better — without carrying them there and back.
+            Roomsir gives you access to the things that make a trip better - without carrying them there and back.
           </p>
           <ul className="travelers__benefits">
             {BENEFITS.map((b) => (

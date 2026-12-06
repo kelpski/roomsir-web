@@ -1,4 +1,4 @@
-# Roomsir — marketing website (Platform 01)
+# Roomsir - marketing website (Platform 01)
 
 `roomsir.com` is the public marketing site only. It has no accounts, payments or data storage.
 
@@ -61,7 +61,7 @@ tests/smoke.mjs            desktop / mobile / reduced-motion / legal checks
 
 ## The signature sequence: From Suitcase to Suite
 
-`#journey` is a tall section (11 viewport heights; 9.5 on phones) with a sticky stage. Its scroll progress `p` (0–1) drives `SuiteScene`, and every object is a pure function of `p`. Scrolling backwards replays the sequence in reverse, and the scrubber and anchor links jump straight to the matching frame.
+`#journey` is a tall section (11 viewport heights; 9.5 on phones) with a sticky stage. Its scroll progress `p` (0-1) drives `SuiteScene`, and every object is a pure function of `p`. Scrolling backwards replays the sequence in reverse, and the scrubber and anchor links jump straight to the matching frame.
 
 | p | Stage (anchor) | What happens |
 | --- | --- | --- |

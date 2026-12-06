@@ -4,7 +4,7 @@ import { CATEGORIES } from '../content/content';
 import { SITE } from '../config/site';
 import { gsap, MQ } from '../lib/motion';
 
-/** Chapter 06 — categories as destinations along a horizontal stretch of the path. */
+/** Chapter 06 - categories as destinations along a horizontal stretch of the path. */
 export function Explore() {
   const root = useRef<HTMLElement>(null);
 

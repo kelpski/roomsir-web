@@ -43,7 +43,7 @@ const STAGE_ICON: Record<string, IconName> = {
 };
 
 /**
- * Chapters 01–10 — "From Suitcase to Suite".
+ * Chapters 01-10 - "From Suitcase to Suite".
  * A tall section with a sticky stage: the 3D scene behind, editorial captions
  * in front. Progress = how far the section has scrolled, so every input
  * (wheel, touch, keys, scrollbar, scrubber, anchors) drives the same frame.
@@ -210,7 +210,7 @@ export function Journey() {
                   <Words>when everything can meet you there?</Words>
                 </em>
               </h2>
-              <p className="lede">Consoles, cameras, fitness gear, baby equipment and travel essentials don’t fit in one suitcase — and they don’t need to.</p>
+              <p className="lede">Consoles, cameras, fitness gear, baby equipment and travel essentials don’t fit in one suitcase - and they don’t need to.</p>
             </>,
           )}
           {cap(
@@ -246,7 +246,7 @@ export function Journey() {
               <h2 className="h2">
                 <Words>One app for</Words> <em><Words>your whole stay.</Words></em>
               </h2>
-              <p className="lede">The Roomsir marketplace runs at app.roomsir.com — browse, compare and book from your phone or laptop.</p>
+              <p className="lede">The Roomsir marketplace runs at app.roomsir.com - browse, compare and book from your phone or laptop.</p>
               <a className="link-arrow" href={SITE.app.home} rel="noopener">
                 Open the marketplace <Icon name="arrow" size={14} />
               </a>
@@ -286,7 +286,7 @@ export function Journey() {
               <h2 className="h2">
                 <Words>Everything your room</Words> <em><Words>is missing.</Words></em>
               </h2>
-              <p className="lede">A standard room has a bed, a desk and a TV. Roomsir brings the rest — only for as long as you need it.</p>
+              <p className="lede">A standard room has a bed, a desk and a TV. Roomsir brings the rest - only for as long as you need it.</p>
               <ul className="cap__chips" aria-label="Browse categories">
                 {ROOM_PRODUCTS.map((r) => (
                   <li key={r.slug}>
@@ -307,7 +307,7 @@ export function Journey() {
               <h2 className="h2">
                 <Words>Enjoy your stay.</Words> <em><Words>We’ll take it back.</Words></em>
               </h2>
-              <p className="lede">Use everything for as long as you booked. When you’re done, items return through the network — ready for the next guest.</p>
+              <p className="lede">Use everything for as long as you booked. When you’re done, items return through the network - ready for the next guest.</p>
             </>,
           )}
           {cap(

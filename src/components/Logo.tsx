@@ -1,5 +1,5 @@
 /**
- * Roomsir mark: an arched doorway — the room you arrive at — with a mint
+ * Roomsir mark: an arched doorway - the room you arrive at - with a mint
  * point marking the arrival. Works in teal on ivory and ivory on teal
  * (`tone="light"`).
  */

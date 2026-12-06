@@ -41,7 +41,7 @@ export function scrollToId(id: string, opts: { instant?: boolean } = {}) {
   window.scrollTo({ top, behavior });
 }
 
-/** Global journey progress (0–1) that the 3D universe reads every frame. */
+/** Global journey progress (0-1) that the 3D universe reads every frame. */
 export const journey = {
   progress: 0,
   chapter: 'arrival',

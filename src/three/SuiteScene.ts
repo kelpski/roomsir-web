@@ -4,9 +4,9 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { BRAND } from '../config/brand';
 
 /**
- * "From Suitcase to Suite" — Roomsir's signature scroll sequence.
+ * "From Suitcase to Suite" - Roomsir's signature scroll sequence.
  *
- * Everything on screen is a pure function of the journey progress `p` (0–1):
+ * Everything on screen is a pure function of the journey progress `p` (0-1):
  *   0.00 suitcase on a stone plinth in an ivory arcade
  *   0.05 the suitcase opens, products rise out of it
  *   0.17 the arcade sinks; a miniature city rises; a pin marks the hotel
@@ -655,10 +655,10 @@ export class SuiteScene {
       c.fillStyle = '#4A5654';
       c.font = `600 22px ${sans}`;
       c.fillText(`${k} day${k === 1 ? '' : 's'} selected`, 64, 790);
-      c.fillText('Example — fees shown before you book', 64, 830);
+      c.fillText('Example - fees shown before you book', 64, 830);
       c.fillStyle = BRAND.charcoal;
       c.font = `700 40px ${sans}`;
-      c.fillText(k ? `€${k * 9 + 5}` : '—', 64, 905);
+      c.fillText(k ? `€${k * 9 + 5}` : '-', 64, 905);
       pill(36, 980, W - 72, 80, k === 4 ? BRAND.teal : '#B9C4C1');
       c.fillStyle = BRAND.ivory;
       c.font = `700 26px ${sans}`;
@@ -721,7 +721,7 @@ export class SuiteScene {
     this.ring.scale.setScalar(1 + pulse * 1.6);
     (this.ring.material as THREE.MeshBasicMaterial).opacity = (1 - pulse) * 0.9 * (1 - fall);
 
-    // 3–5 · phone
+    // 3-5 · phone
     const pr = e(p, 0.41, 0.47);
     const away = e(p, 0.605, 0.655);
     const gone = e(p, 0.67, 0.71);

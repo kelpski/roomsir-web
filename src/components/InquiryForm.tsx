@@ -68,7 +68,7 @@ export function InquiryForm({ variant }: { variant: Variant }) {
     const result = await deliver({
       endpoint: partner ? SITE.forms.partnerEndpoint : SITE.forms.contactEndpoint,
       to: partner ? SITE.contact.partnersEmail : SITE.contact.email,
-      subject: partner ? `Hotel partnership inquiry — ${values.company}` : `Website enquiry from ${values.name}`,
+      subject: partner ? `Hotel partnership inquiry - ${values.company}` : `Website enquiry from ${values.name}`,
       fields,
     });
     setStatus(result);
@@ -78,7 +78,7 @@ export function InquiryForm({ variant }: { variant: Variant }) {
     return (
       <div className="form-done glass" role="status">
         <Icon name="check" size={28} />
-        <h4>Thank you — your message has been sent.</h4>
+        <h4>Thank you - your message has been sent.</h4>
         <p>We’ll get back to you at {values.email}.</p>
       </div>
     );

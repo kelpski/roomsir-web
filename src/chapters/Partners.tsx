@@ -21,7 +21,7 @@ const VENDOR: { icon: IconName; text: string }[] = [
   { icon: 'arrow', text: 'Expand into new customer segments' },
 ];
 
-/** Chapter 08 — the path branches into hotels and vendors, still one network. */
+/** Chapter 08 - the path branches into hotels and vendors, still one network. */
 export function Partners() {
   const root = useRef<HTMLElement>(null);
   const [formOpen, setFormOpen] = useState(false);

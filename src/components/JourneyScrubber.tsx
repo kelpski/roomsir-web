@@ -10,7 +10,7 @@ import { goToSection } from './Nav';
  *  - Click/tap a marker to jump; press-and-drag anywhere on the rail to scrub.
  *  - Keyboard: the rail is a slider (↑/↓ chapter, PgUp/PgDn, Home/End).
  * It only ever drives the native scroll position, so every animation and the
- * 3D camera follow automatically — and it keeps working without animations.
+ * 3D camera follow automatically - and it keeps working without animations.
  */
 export function JourneyScrubber() {
   const { active, progress } = useActiveChapter();
