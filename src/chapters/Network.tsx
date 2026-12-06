@@ -104,8 +104,7 @@ export function Network() {
     <section id="network" ref={root} className="chapter network" aria-labelledby="network-title">
       <div className="network__inner">
         <div className="network__copy">
-          <p className="eyebrow">
-            <span className="eyebrow__num">03</span> The Roomsir network
+          <p className="eyebrow">The Roomsir network
           </p>
           <h2 id="network-title" className="h2">
             One network, <span className="serif accent">connecting every stay.</span>

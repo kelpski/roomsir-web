@@ -60,6 +60,23 @@ export function ConsentManager() {
     return () => window.removeEventListener('roomsir:open-preferences', open);
   }, []);
 
+  // While the banner is up, expose its height so bottom-anchored UI can sit above it.
+  const bannerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = bannerRef.current;
+    if (!banner || !el) {
+      root.style.removeProperty('--consent-h');
+      return;
+    }
+    const ro = new ResizeObserver(() => root.style.setProperty('--consent-h', `${el.offsetHeight + 12}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--consent-h');
+    };
+  }, [banner]);
+
   useEffect(() => {
     const d = dlg.current;
     if (!d) return;
@@ -78,7 +95,7 @@ export function ConsentManager() {
   return (
     <>
       {banner ? (
-        <div className="consent glass" role="region" aria-label="Privacy preferences">
+        <div ref={bannerRef} className="consent glass" role="region" aria-label="Privacy preferences">
           <p>
             We use essential storage to run this site. Optional analytics and marketing stay off unless you allow them.{' '}
             <a href={pageHref('cookies')}>Cookie policy</a>

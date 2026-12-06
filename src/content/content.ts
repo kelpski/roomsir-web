@@ -10,24 +10,45 @@ export interface Chapter {
 }
 export type NavKey = 'how' | 'explore' | 'travelers' | 'partners' | 'app' | 'faq' | 'contact';
 
+/**
+ * The signature "From Suitcase to Suite" journey. `at` is the journey progress
+ * (0–1) where the stage is fully composed: its anchor, its scrubber marker and
+ * the frame shown to reduced-motion visitors.
+ */
+export interface Stage {
+  id: string;
+  at: number;
+  num: string;
+  label: string;
+}
+export const STAGES: Stage[] = [
+  { id: 'arrival', at: 0, num: '01', label: 'Arrival' },
+  { id: 'unpack', at: 0.15, num: '02', label: 'Unpack' },
+  { id: 'city', at: 0.27, num: '03', label: 'Destination' },
+  { id: 'discover', at: 0.37, num: '04', label: 'Discover' },
+  { id: 'marketplace', at: 0.47, num: '05', label: 'Marketplace' },
+  { id: 'booking', at: 0.565, num: '06', label: 'Booking' },
+  { id: 'delivery', at: 0.69, num: '07', label: 'Delivery' },
+  { id: 'room', at: 0.82, num: '08', label: 'Transformation' },
+  { id: 'experience', at: 0.9, num: '09', label: 'Experience' },
+  { id: 'ready', at: 0.975, num: '10', label: 'Ready' },
+];
+
 export const CHAPTERS: Chapter[] = [
-  { id: 'arrival', num: '01', label: 'Arrival' },
-  { id: 'problem', num: '02', label: 'Why pack it all?' },
-  { id: 'network', num: '03', label: 'The network', nav: 'how' },
-  { id: 'how', num: '04', label: 'How it works', nav: 'how' },
-  { id: 'room', num: '05', label: 'Your room, upgraded', nav: 'explore' },
-  { id: 'explore', num: '06', label: 'Explore', nav: 'explore' },
-  { id: 'travelers', num: '07', label: 'For travelers', nav: 'travelers' },
-  { id: 'partners', num: '08', label: 'Hotels & vendors', nav: 'partners' },
-  { id: 'app', num: '09', label: 'The app', nav: 'app' },
-  { id: 'about', num: '10', label: 'About', nav: 'contact' },
-  { id: 'faq', num: '11', label: 'Questions', nav: 'faq' },
-  { id: 'destination', num: '12', label: 'Destination' },
-  { id: 'contact', num: '13', label: 'Contact', nav: 'contact' },
+  ...STAGES.map((s) => ({ id: s.id, num: s.num, label: s.label, nav: s.id === 'arrival' ? undefined : ('how' as NavKey) })),
+  { id: 'app', num: '11', label: 'The app', nav: 'app' },
+  { id: 'network', num: '12', label: 'The network', nav: 'how' },
+  { id: 'explore', num: '13', label: 'Explore', nav: 'explore' },
+  { id: 'travelers', num: '14', label: 'For travelers', nav: 'travelers' },
+  { id: 'partners', num: '15', label: 'Hotels & vendors', nav: 'partners' },
+  { id: 'about', num: '16', label: 'About', nav: 'contact' },
+  { id: 'faq', num: '17', label: 'Questions', nav: 'faq' },
+  { id: 'finale', num: '18', label: 'Destination' },
+  { id: 'contact', num: '19', label: 'Contact', nav: 'contact' },
 ];
 
 export const NAV_LINKS: { key: NavKey; label: string; href: string }[] = [
-  { key: 'how', label: 'How it works', href: '#how' },
+  { key: 'how', label: 'How it works', href: '#unpack' },
   { key: 'explore', label: 'Explore', href: '#explore' },
   { key: 'travelers', label: 'Travelers', href: '#travelers' },
   { key: 'partners', label: 'Hotels & vendors', href: '#partners' },

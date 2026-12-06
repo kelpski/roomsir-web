@@ -1,8 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/sora';
-import '@fontsource-variable/inter';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/manrope';
+import './styles/tokens.css';
 import './styles/base.css';
 import './styles/chapters.css';
 import { App } from './App';

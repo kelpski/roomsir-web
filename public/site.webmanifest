@@ -1,1 +1,1 @@
-{ "name": "Roomsir", "short_name": "Roomsir", "start_url": "/", "display": "browser", "background_color": "#03050c", "theme_color": "#03050c", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+{ "name": "Roomsir", "short_name": "Roomsir", "start_url": "/", "display": "browser", "background_color": "#F7F5EF", "theme_color": "#F7F5EF", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }

@@ -3,16 +3,12 @@ import { ConsentManager } from './components/Consent';
 import { Footer } from './components/Footer';
 import { JourneyScrubber } from './components/JourneyScrubber';
 import { Nav } from './components/Nav';
-import { UniverseCanvas } from './components/UniverseCanvas';
-import { Arrival } from './chapters/Arrival';
+import { Journey } from './chapters/Journey';
 import { AppShowcase } from './chapters/AppShowcase';
 import { About, Contact, Destination, Faq } from './chapters/Closing';
 import { Explore } from './chapters/Explore';
-import { HowItWorks } from './chapters/HowItWorks';
 import { Network } from './chapters/Network';
 import { Partners } from './chapters/Partners';
-import { Problem } from './chapters/Problem';
-import { Room } from './chapters/Room';
 import { Travelers } from './chapters/Travelers';
 import { ActiveChapterContext, useActiveChapterSource } from './lib/useActiveChapter';
 import { ScrollTrigger, scrollToId } from './lib/motion';
@@ -54,19 +50,15 @@ export function App() {
 
   return (
     <ActiveChapterContext.Provider value={chapter}>
-      <UniverseCanvas />
       <Nav />
       <JourneyScrubber />
       <main id="main" tabIndex={-1}>
-        <Arrival />
-        <Problem />
+        <Journey />
+        <AppShowcase />
         <Network />
-        <HowItWorks />
-        <Room />
         <Explore />
         <Travelers />
         <Partners />
-        <AppShowcase />
         <About />
         <Faq />
         <Destination />

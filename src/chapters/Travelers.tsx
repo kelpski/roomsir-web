@@ -59,8 +59,7 @@ export function Travelers() {
     <section id="travelers" ref={root} className="chapter travelers" aria-labelledby="travelers-title">
       <div className="travelers__inner">
         <div className="travelers__copy">
-          <p className="eyebrow">
-            <span className="eyebrow__num">07</span> For travelers
+          <p className="eyebrow">For travelers
           </p>
           <h2 id="travelers-title" className="h2">
             More experiences. <span className="serif accent">Less baggage.</span>

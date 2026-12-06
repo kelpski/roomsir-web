@@ -11,7 +11,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
     <footer className="footer">
       <div className="footer__inner">
         <div className="footer__brand">
-          <Logo />
+          <Logo tone="light" />
           <p>{SITE.tagline}</p>
           <a className="btn btn--primary btn--sm" href={SITE.app.home} rel="noopener">
             Open Roomsir

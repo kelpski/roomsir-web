@@ -72,8 +72,7 @@ export function Explore() {
   return (
     <section id="explore" ref={root} className="chapter explore" aria-labelledby="explore-title">
       <div className="explore__head">
-        <p className="eyebrow">
-          <span className="eyebrow__num">06</span> Explore the possibilities
+        <p className="eyebrow">Explore the possibilities
         </p>
         <h2 id="explore-title" className="h2">
           Nine destinations. <span className="serif accent">One app.</span>

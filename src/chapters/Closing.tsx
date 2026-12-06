@@ -12,8 +12,7 @@ export function About() {
   return (
     <section id="about" className="chapter about" aria-labelledby="about-title">
       <div className="about__inner">
-        <p className="eyebrow">
-          <span className="eyebrow__num">10</span> About Roomsir
+        <p className="eyebrow">About Roomsir
         </p>
         <h2 id="about-title" className="h2">
           Built around <span className="serif accent">the stay.</span>
@@ -58,8 +57,7 @@ export function Faq() {
   return (
     <section id="faq" className="chapter faq" aria-labelledby="faq-title">
       <div className="faq__inner">
-        <p className="eyebrow">
-          <span className="eyebrow__num">11</span> Questions
+        <p className="eyebrow">Questions
         </p>
         <h2 id="faq-title" className="h2">
           Frequently asked <span className="serif accent">questions.</span>
@@ -103,7 +101,7 @@ export function Destination() {
     const ctx = gsap.context(() => {
       mm.add(`${MQ.cinematic}, ${MQ.gentle}`, () => {
         gsap.fromTo(
-          '.destination__paths path',
+          '.finale__paths path',
           { strokeDashoffset: 1 },
           {
             strokeDashoffset: 0,
@@ -112,19 +110,19 @@ export function Destination() {
             scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'center center', scrub: true },
           },
         );
-        gsap.from('.destination__mark', {
+        gsap.from('.finale__mark', {
           scale: 0.4,
           autoAlpha: 0,
           ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top 50%', end: 'center center', scrub: true },
         });
-        gsap.from('.destination__copy > *', {
+        gsap.from('.finale__copy > *', {
           autoAlpha: 0,
           y: 30,
           stagger: 0.1,
           duration: 0.8,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '.destination__copy', start: 'top 80%' },
+          scrollTrigger: { trigger: '.finale__copy', start: 'top 80%' },
         });
       });
     }, root);
@@ -148,27 +146,26 @@ export function Destination() {
   });
 
   return (
-    <section id="destination" ref={root} className="chapter destination" aria-labelledby="destination-title">
-      <div className="destination__art" aria-hidden="true">
-        <svg className="destination__paths" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+    <section id="finale" ref={root} className="chapter finale on-teal" aria-labelledby="finale-title">
+      <div className="finale__art" aria-hidden="true">
+        <svg className="finale__paths" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
           {paths.map((p, i) => (
             <path key={i} d={p.d} className={p.amber ? 'amber' : ''} pathLength={1} />
           ))}
           <circle cx="500" cy="300" r="96" pathLength={1} />
         </svg>
-        <div className="destination__mark">
-          <LogoMark size={110} />
+        <div className="finale__mark">
+          <LogoMark size={120} tone="light" />
         </div>
       </div>
-      <div className="destination__copy">
-        <p className="eyebrow">
-          <span className="eyebrow__num">12</span> Final destination
+      <div className="finale__copy">
+        <p className="eyebrow">Your next stay
         </p>
-        <h2 id="destination-title" className="h1">
+        <h2 id="finale-title" className="h1">
           Your destination <span className="serif accent">is waiting.</span>
         </h2>
         <p className="lede">Discover a better way to travel, stay and experience the world.</p>
-        <div className="destination__ctas">
+        <div className="finale__ctas">
           <a className="btn btn--primary btn--lg" href={SITE.app.home} rel="noopener">
             Open Roomsir <Icon name="arrow" size={18} />
           </a>
@@ -192,8 +189,7 @@ export function Contact() {
     <section id="contact" className="chapter contact" aria-labelledby="contact-title">
       <div className="contact__inner">
         <div className="contact__copy">
-          <p className="eyebrow">
-            <span className="eyebrow__num">13</span> Contact
+          <p className="eyebrow">Contact
           </p>
           <h2 id="contact-title" className="h2">
             Say <span className="serif accent">hello.</span>

@@ -1,8 +1,9 @@
 import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/sora';
-import '@fontsource-variable/inter';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/manrope';
+import '../styles/tokens.css';
 import '../styles/base.css';
 import { ConsentManager, openPrivacyPreferences } from '../components/Consent';
 import { Footer } from '../components/Footer';
@@ -14,10 +15,6 @@ const UPDATED = '6 December 2026';
 function Layout({ title, children }: { title: string; children: ReactNode }) {
   return (
     <>
-      <div className="universe universe--fallback" aria-hidden="true">
-        <div className="universe__fallback" />
-        <div className="universe__vignette" />
-      </div>
       <Nav onHome={false} />
       <main id="main" tabIndex={-1} className="legal">
         <article className="legal__doc">

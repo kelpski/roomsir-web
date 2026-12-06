@@ -154,11 +154,10 @@ export function AppShowcase() {
   const k = FEATURES[active].key;
 
   return (
-    <section id="app" ref={root} className="chapter appshow" aria-labelledby="app-title">
+    <section id="app" ref={root} className="chapter appshow on-teal" aria-labelledby="app-title">
       <div className="appshow__inner">
         <div className="appshow__copy">
-          <p className="eyebrow">
-            <span className="eyebrow__num">09</span> Experience the app
+          <p className="eyebrow">Experience the app
           </p>
           <h2 id="app-title" className="h2">
             Your stay, <span className="serif accent">in your pocket.</span>

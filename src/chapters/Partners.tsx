@@ -73,10 +73,9 @@ export function Partners() {
   }, []);
 
   return (
-    <section id="partners" ref={root} className="chapter partners" aria-labelledby="partners-title">
+    <section id="partners" ref={root} className="chapter partners on-teal" aria-labelledby="partners-title">
       <div className="partners__head">
-        <p className="eyebrow">
-          <span className="eyebrow__num">08</span> For hotels and vendors
+        <p className="eyebrow">For hotels and vendors
         </p>
         <h2 id="partners-title" className="h2">
           Two branches. <span className="serif accent">One network.</span>
@@ -126,7 +125,7 @@ export function Partners() {
               </li>
             ))}
           </ul>
-          <a className="btn btn--amber" href={SITE.app.vendorSignup} rel="noopener">
+          <a className="btn btn--sand" href={SITE.app.vendorSignup} rel="noopener">
             Become a vendor <Icon name="external" size={16} />
           </a>
           <p className="partners__note">Vendor registration and your vendor dashboard live inside the Roomsir app.</p>

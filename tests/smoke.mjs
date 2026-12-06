@@ -46,11 +46,14 @@ const browser = await chromium.launch();
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await wait(page, 1200);
 
-  await check('renders hero headline and all 13 chapters', async () => {
-    const h1 = await page.textContent('h1');
-    assert(/Travel\s+lighter\.\s*Stay\s+better\./.test(h1.replace(/\s+/g, ' ')), `h1 was "${h1}"`);
-    const ids = await page.$$eval('main section.chapter', (s) => s.map((x) => x.id));
-    assert(ids.length === 13, `found ${ids.length} sections: ${ids}`);
+  await check('renders hero headline and every chapter anchor', async () => {
+    const h1 = (await page.textContent('h1')).replace(/\s+/g, ' ').trim();
+    assert(h1 === 'Travel lighter. Stay better.', `h1 was "${h1}"`);
+    const ids = ['arrival', 'unpack', 'city', 'discover', 'marketplace', 'booking', 'delivery', 'room', 'experience', 'ready',
+      'app', 'network', 'explore', 'travelers', 'partners', 'about', 'faq', 'finale', 'contact'];
+    const missing = await page.evaluate((ids) => ids.filter((id) => !document.getElementById(id)), ids);
+    assert(missing.length === 0, `missing: ${missing}`);
+    assert((await page.$$('h1')).length === 1, 'exactly one h1');
   });
 
   await check('starts at the top on a fresh load', async () => {
@@ -66,7 +69,7 @@ const browser = await chromium.launch();
   });
 
   await check('browser back returns to the previous section', async () => {
-    await page.click('.nav__links a[href="#how"]');
+    await page.click('.nav__links a[href="#unpack"]');
     await wait(page, 1800);
     assert((await navActive(page)) === 'How it works', 'how not active');
     await page.goBack();
@@ -102,37 +105,40 @@ const browser = await chromium.launch();
     assert((await active(page)).includes('Arrival'), `Home → ${await active(page)}`);
     await page.keyboard.press('ArrowDown');
     await wait(page, 1800);
-    assert((await active(page)).includes('Why pack'), `ArrowDown → ${await active(page)}`);
+    assert((await active(page)).includes('Unpack'), `ArrowDown → ${await active(page)}`);
   });
 
-  await check('pinned sequences are reversible (same scroll → same state)', async () => {
-    const st = await page.evaluate(() => document.getElementById('how').getBoundingClientRect().top + scrollY);
-    const probe = () =>
-      page.evaluate(() => [...document.querySelectorAll('.how__stage')].map((s) => getComputedStyle(s).opacity).join(','));
-    await page.evaluate((y) => scrollTo(0, y + innerHeight * 2.6), st);
-    await wait(page, 1500);
-    const a = await probe();
-    await page.evaluate((y) => scrollTo(0, y + innerHeight * 5.8), st);
-    await wait(page, 1500);
-    await page.evaluate((y) => scrollTo(0, y + innerHeight * 0.4), st);
-    await wait(page, 1500);
-    await page.evaluate((y) => scrollTo(0, y + innerHeight * 2.6), st);
-    await wait(page, 1500);
-    const b = await probe();
-    assert(a === b, `forward ${a} vs after reverse ${b}`);
-    assert(a.split(',').filter((x) => +x > 0.5).length === 1, `exactly one stage should be visible: ${a}`);
+  await check('journey is scroll-driven and reversible (same scroll → same caption)', async () => {
+    const at = (t) =>
+      page.evaluate((t) => {
+        const el = document.getElementById('journey');
+        scrollTo(0, el.offsetTop + (el.offsetHeight - innerHeight) * t);
+      }, t);
+    const cap = () => page.evaluate(() => document.querySelector('.cap.is-active h1, .cap.is-active h2')?.textContent.replace(/\s+/g, ' ').trim());
+    await at(0.565);
+    await wait(page, 900);
+    const a = await cap();
+    await at(0.9);
+    await wait(page, 600);
+    await at(0.2);
+    await wait(page, 600);
+    await at(0.565);
+    await wait(page, 900);
+    const b = await cap();
+    assert(a && a === b, `forward "${a}" vs after reverse "${b}"`);
+    assert(/Pick your dates/.test(a), a);
+    assert((await page.$$('.cap.is-active')).length === 1, 'exactly one active caption');
   });
 
-  await check('room hotspots appear and link to marketplace categories', async () => {
-    const st = await page.evaluate(() => document.getElementById('room').getBoundingClientRect().top + scrollY);
-    await page.evaluate((y) => scrollTo(0, y + innerHeight * 3.1), st);
-    await wait(page, 1500);
-    const spots = await page.$$eval('.room__spot', (els) =>
-      els.map((e) => [getComputedStyle(e).opacity, e.querySelector('a').getAttribute('href')]),
-    );
-    assert(spots.length === 6, 'spot count');
-    assert(spots.every(([o]) => +o > 0.9), `opacities ${spots.map((s) => s[0])}`);
-    assert(spots.every(([, h]) => h.startsWith('https://app.roomsir.com/')), 'hrefs');
+  await check('3D scene renders into its canvas', async () => {
+    const state = await page.$eval('#journey', (el) => el.className);
+    assert(/journey--(ready|fallback)/.test(state), state);
+  });
+
+  await check('room stage links to marketplace categories', async () => {
+    const hrefs = await page.$$eval('.cap__chips a', (as) => as.map((a) => a.getAttribute('href')));
+    assert(hrefs.length >= 6, `chips ${hrefs.length}`);
+    assert(hrefs.every((h) => h.startsWith('https://app.roomsir.com/?category=')), hrefs.join());
   });
 
   await check('FAQ accordion toggles with aria-expanded', async () => {
@@ -254,7 +260,7 @@ const browser = await chromium.launch();
     assert(small.length === 0, small.join(', '));
   });
   if (SHOTS) {
-    for (const id of ['arrival', 'problem', 'network', 'how', 'room', 'explore', 'partners', 'app', 'destination']) {
+    for (const id of ['arrival', 'city', 'booking', 'room', 'app', 'network', 'explore', 'partners', 'finale']) {
       await page.evaluate((id) => document.getElementById(id).scrollIntoView(), id);
       await wait(page, 900);
       await page.screenshot({ path: `${SHOTS}/m-${id}.png` });
@@ -271,13 +277,17 @@ const browser = await chromium.launch();
   const page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await wait(page, 1000);
-  await check('no pinning, all stages and hotspots visible', async () => {
+  await check('no pinning; journey shows one composed stage at a time', async () => {
     assert((await page.$$('.pin-spacer')).length === 0, 'pin-spacers present');
-    const ops = await page.$$eval('.how__stage, .room__spot, .problem__item', (e) => e.map((x) => +getComputedStyle(x).opacity));
-    assert(ops.every((o) => o === 1), `opacities ${ops}`);
+    await page.evaluate(() => document.getElementById('booking').scrollIntoView());
+    await wait(page, 400);
+    const t = await page.evaluate(() => document.querySelector('.cap.is-active h2')?.textContent ?? '');
+    assert(/Pick your dates/.test(t), t);
+    const op = await page.$eval('.cap.is-active', (e) => +getComputedStyle(e).opacity);
+    assert(op === 1, `caption opacity ${op}`);
   });
   if (SHOTS) {
-    for (const id of ['problem', 'how', 'room']) {
+    for (const id of ['unpack', 'booking', 'room']) {
       await page.evaluate((id) => document.getElementById(id).scrollIntoView(), id);
       await wait(page, 500);
       await page.screenshot({ path: `${SHOTS}/r-${id}.png` });
