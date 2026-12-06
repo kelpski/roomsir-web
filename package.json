@@ -3,13 +3,14 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Roomsir marketing website (Platform 01 — roomsir.com)",
+  "description": "Roomsir marketing website (Platform 01 \u2014 roomsir.com)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "node tests/smoke.mjs"
+    "test:e2e": "node tests/smoke.mjs",
+    "build:pages": "tsc --noEmit && VITE_PORTABLE=1 vite build --base ./ --outDir dist-portable"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

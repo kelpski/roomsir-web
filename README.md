@@ -60,3 +60,9 @@ tests/smoke.mjs           desktop / mobile / reduced-motion / legal checks
 - Add store links and social profiles to `site.ts` when they exist.
 - Have the legal pages reviewed. They describe only this website's actual behaviour.
 - Example prices in "How it works" are labelled "Example". App screens are labelled "Conceptual interface preview". Replace them with real screenshots when available.
+
+## GitHub Pages preview
+
+Every push to `main` builds the portable version (`npm run build:pages`, relative paths) and deploys it to
+**https://kelpski.github.io/roomsir-web/** via `.github/workflows/pages.yml`.
+One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
